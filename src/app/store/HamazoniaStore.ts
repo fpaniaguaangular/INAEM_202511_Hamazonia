@@ -1,6 +1,7 @@
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { IProducto } from '../interfaces/iproducto'
 import { computed } from '@angular/core';
+import { withDevtools } from '@angular-architects/ngrx-toolkit';
 
 type HamazoniaState = {
     productos: IProducto[];
@@ -10,6 +11,7 @@ const initialState: HamazoniaState = {
     productos: [],
 };
 export const HamazoniaStore = signalStore(
+    withDevtools('HamazoniaStore'),
     withState(initialState),
     withComputed((store) => ({
         productosCounter: computed(() => store.productos().length),
