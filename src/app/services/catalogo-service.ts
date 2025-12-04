@@ -17,4 +17,17 @@ export class CatalogoService {
     { id: 9, nombre: "Webcam HD", precio: 40 },
     { id: 10, nombre: "Impresora láser", precio: 180 }
   ]);
+  
+
+  /**
+   * Añade un producto a la cesta de la compra
+   * @param producto El producto a añadir
+   * @returns Indicador de éxito al añadir
+   * @since 1.0
+   * @author Fernando Paniagua
+   */
+  public addProducto(producto : IProducto) : boolean{
+    this.productos.update(productos=>[...productos, producto] )
+    return true;
+  }
 }
