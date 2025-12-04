@@ -11,7 +11,7 @@
             <td>{{item.id}}</td>
             <td>{{item.nombre}}</td>
             <td>{{item.precio}}</td>
-            <td><button>Comprar</button></td>
+            <td><button (click)="addItemToCart(item.id)">Comprar</button></td>
         </tr>
     }
 </table>
