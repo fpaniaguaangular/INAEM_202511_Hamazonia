@@ -1,20 +1,21 @@
 <div>
     @if (store.itemsCount()>0) {
-    <div class="counter-container">
-    <div class="counter-item">
-        <span class="label">Items Count:</span>
-        <span class="value">{{ store.itemsCount() }}</span>
-    </div>
-    
-    <div class="counter-item">
-        <span class="label">Total Amount:</span>
-        <span class="value">{{ store.totalAmount()}}</span>
-    </div>
+    <div class="counter-container" animate.enter="enter-animation" animate.leave="leave-animation" [class.pre-navidad]="!esNavidad()" [class.post-navidad]="esNavidad()">
+        <div class="counter-item">
+            <span class="label">Items Count:</span>
+            <span class="value">{{ store.itemsCount() }}</span>
+        </div>
 
-    <div class="counter-item">
-        <span class="label">Productos:</span>
-        <span class="value">{{ store.productos() | json}}</span>
-    </div>
+        <div class="counter-item">
+            <span class="label">Total Amount:</span>
+            <span class="value">{{ store.totalAmount()}}</span>
+        </div>
+        <!--
+            <div class="counter-item">
+                <span class="label">Productos:</span>
+                <span class="value">{{ store.productos() | json}}</span>
+            </div>
+        -->
     </div>
     }
 </div>

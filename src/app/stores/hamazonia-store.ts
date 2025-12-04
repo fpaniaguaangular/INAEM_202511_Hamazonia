@@ -2,10 +2,10 @@ import { patchState, signalStore, withComputed, withMethods, withState } from '@
 import { IProducto } from '../interfaces/iproducto'
 import { computed } from '@angular/core';
 type CartState = {
-    productos: IProducto[]
+    productos: IProducto[],
 };
 const initialState: CartState = {
-    productos: [],
+    productos: []
 };
 
 export const HamazoniaStore = signalStore(
